@@ -900,6 +900,30 @@ a { color: inherit; }
   font-size: 0.75rem;
   color: var(--text-muted);
 }
+.interactive-map a {
+  color: inherit;
+  text-decoration: none;
+  pointer-events: none;
+  cursor: default;
+}
+.map-phone {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--forest);
+}
+.schedule-aside > .tour-broker {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--white);
+}
+.tour-broker a {
+  color: inherit;
+  text-decoration: none;
+}
+.tour-broker a:hover { color: var(--gold-light); }
 .interactive-map__stage {
   display: flex;
   flex-direction: column;

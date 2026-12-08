@@ -14,15 +14,6 @@
     "Craig Collette at Equity Real Estate will follow up shortly. Call or text " +
     (site.phoneDisplay || "801-864-1655") + ".";
 
-  function lotOptions() {
-    var lots = window.ETIENNE_LOTS || [];
-    var html = '<option value="">Preferred lot (optional)</option>';
-    lots.forEach(function (lot) {
-      html += '<option value="' + lot.id + '">Lot ' + lot.id + " · " + lot.acres + " acres</option>";
-    });
-    return html;
-  }
-
   function uniqueIds(form, index) {
     form.querySelectorAll("[id]").forEach(function (el) {
       var next = el.id + "-" + index;
@@ -38,23 +29,18 @@
     var intent = slot.getAttribute("data-intent") || "Get Lot Pricing & Availability";
     var heading = fragment.querySelector("[data-lead-heading]");
     var submit = fragment.querySelector("[data-lead-submit]");
-    var select = fragment.querySelector("[data-lot-select]");
     if (heading) heading.textContent = slot.getAttribute("data-heading") || intent;
     if (submit) submit.textContent = slot.getAttribute("data-submit") || intent;
     var intentInput = form.querySelector("[name=intent]");
     if (intentInput) intentInput.value = intent;
-    if (select) select.innerHTML = lotOptions();
     uniqueIds(form, index);
     slot.appendChild(fragment);
   });
 
   function setLot(id) {
     if (!id) return;
-    document.querySelectorAll("[data-lot-select]").forEach(function (sel) {
-      var match = Array.prototype.some.call(sel.options, function (opt) {
-        return opt.value === id;
-      });
-      if (match) sel.value = id;
+    document.querySelectorAll(".lead-form [name=lot]").forEach(function (field) {
+      field.value = id;
     });
   }
 
@@ -160,10 +146,9 @@
     var name = (form.querySelector("[name=name]").value || "").trim();
     var phone = (form.querySelector("[name=phone]").value || "").trim();
     var email = (form.querySelector("[name=email]").value || "").trim();
-    var lot = form.querySelector("[name=lot]").value;
-    var method = form.querySelector("[name=contact_method]").value;
+    var lotField = form.querySelector("[name=lot]");
+    var lot = lotField ? lotField.value : "";
     var intent = form.querySelector("[name=intent]").value || "Get Lot Pricing & Availability";
-    var consent = form.querySelector("[name=consent]").checked;
 
     if (name.length < 2) {
       showError(form, "Please enter your name.");
@@ -180,11 +165,6 @@
       form.querySelector("[name=email]").focus();
       return;
     }
-    if (!consent) {
-      showError(form, "Please agree to be contacted so we can send pricing and the lot map.");
-      form.querySelector("[name=consent]").focus();
-      return;
-    }
 
     showError(form, "");
     var submit = form.querySelector("[type=submit]");
@@ -197,10 +177,8 @@
       phone: phone,
       email: email,
       lot: lot || "Not specified",
-      contact_method: method || "No preference",
       intent: intent,
       page_url: location.href,
-      consent: "Yes — phone, text, or email",
       _subject: "New lead (" + intent + ") — Étienne at Deer Creek Meadows",
       _template: "table",
       _captcha: "false",

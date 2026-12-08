@@ -533,7 +533,7 @@
                 </dl>
                 <div class="interactive-map__detail-actions">
                   <button type="button" class="btn btn-primary" data-detail-tour data-open-lead data-intent="Request Details on This Lot">Request Details on This Lot</button>
-                  <a href="tel:8018641655" class="btn btn-ghost">Call 801-864-1655</a>
+                  <span class="map-phone">801-864-1655</span>
                 </div>
               </div>
             </div>
@@ -909,6 +909,7 @@
         <aside class="schedule-aside reveal">
           <p class="kicker light">Private Site Tour</p>
           <h2 id="schedule-title">Walk the Land Before You Build</h2>
+          <p class="tour-broker">Craig Collette &nbsp;|&nbsp; Equity Real Estate &nbsp;|&nbsp; <a href="tel:8018641655">801-864-1655</a></p>
           <p>See available lots in person, review the subdivision map with Craig, and get answers on HOA, build timelines, and design guidelines — typically in a 45–60 minute visit.</p>
 
           <ul class="tour-checklist">
@@ -1024,23 +1025,7 @@
       <label>Email
         <input name="email" type="email" required autocomplete="email" placeholder="you@email.com" />
       </label>
-      <label>
-        <span class="lead-label">Preferred lot <span class="label-optional">optional</span></span>
-        <select name="lot" data-lot-select></select>
-      </label>
-      <label>
-        <span class="lead-label">Preferred contact <span class="label-optional">optional</span></span>
-        <select name="contact_method">
-          <option value="">No preference</option>
-          <option value="Phone">Phone</option>
-          <option value="Text">Text</option>
-          <option value="Email">Email</option>
-        </select>
-      </label>
-      <label class="consent">
-        <input name="consent" type="checkbox" required />
-        <span>I agree to be contacted by phone, text, or email about lots at Étienne. Msg &amp; data rates may apply. Consent is not required to buy.</span>
-      </label>
+      <input type="hidden" name="lot" value="" />
       <button type="submit" class="btn btn-primary btn-lg btn-block" data-lead-submit>Get Lot Pricing &amp; Availability</button>
       <p class="form-error" data-form-error hidden role="alert"></p>
       <p class="form-disclaimer"><a href="privacy.html">Privacy Policy</a></p>
