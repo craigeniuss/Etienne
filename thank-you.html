@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Received | Étienne at Deer Creek Meadows</title>
+  <meta name="description" content="Your request was received. Download the Étienne at Deer Creek Meadows lot map and view the Provo Canyon photo gallery." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://www.etienneatdeercreekmeadows.com/thank-you.html" />
+  <meta name="theme-color" content="#1b2e24" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-sub">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Étienne at Deer Creek Meadows home">
+        <img src="https://static.wixstatic.com/media/9a2097_c32b9541e5b041e3809d29660dd16081~mv2.png/v1/fill/w_330,h_54,al_c,q_85/Etienne%20%26%20Deer%20Creek%20Meadows_COLOR%20CMYK.png" alt="Étienne at Deer Creek Meadows" width="220" height="36" />
+      </a>
+      <a href="tel:8018641655" class="header-phone">801-864-1655</a>
+    </div>
+  </header>
+  <main id="main" class="sub-main">
+    <div class="container sub-narrow">
+      <p class="kicker">Request received</p>
+      <h1>Thank you. Craig has your details.</h1>
+      <p class="lede" id="thanks-copy">A confirmation email is on its way with the lot map and a link to the photo gallery. Most replies go out within one business day.</p>
+      <div class="thanks-actions">
+        <a class="btn btn-primary btn-lg" href="images/plat-map.png" download>Download Lot Map</a>
+        <a class="btn btn-ghost btn-lg" href="index.html#gallery">View Photo Gallery</a>
+        <a class="btn btn-ghost btn-lg" href="tel:8018641655">Call 801-864-1655</a>
+      </div>
+      <p class="form-disclaimer">If the email is not in your inbox within a few minutes, check spam or call Craig Collette at Equity Real Estate.</p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var intent = params.get("intent");
+      var copy = document.getElementById("thanks-copy");
+      if (copy && intent) {
+        copy.textContent = "We received your request: " + intent + ". A confirmation email is on its way with the lot map and a link to the photo gallery.";
+      }
+    })();
+  </script>
+</body>
+</html>

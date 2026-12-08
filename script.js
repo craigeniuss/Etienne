@@ -249,6 +249,8 @@
       var time = tourForm.querySelector("#tourTime").value;
       var agent = tourForm.querySelector('input[name="agent"]:checked').value;
       var message = tourForm.querySelector("#tourMessage").value.trim();
+      var selectedLotEl = tourForm.querySelector("#selectedLot");
+      var selectedLot = selectedLotEl ? selectedLotEl.value.trim() : "";
       var interests = Array.prototype.slice
         .call(tourForm.querySelectorAll('input[name="interest"]:checked'))
         .map(function (input) { return input.parentElement.textContent.trim(); });
@@ -268,6 +270,7 @@
         preferred_time: formatTime(time),
         working_with_agent: agent === "yes" ? "Yes" : "No",
         lot_interest: interests.length ? interests.join(", ") : "—",
+        selected_lot: selectedLot || "—",
         message: message || "—"
       };
 
@@ -413,7 +416,7 @@
 
   // Map lightbox
   var mapModal = document.getElementById("mapModal");
-  var mapTrigger = document.querySelector("[data-map-trigger]");
+  var mapTriggers = document.querySelectorAll("[data-map-trigger]");
 
   function openMapModal() {
     if (!mapModal) return;
@@ -426,16 +429,19 @@
     if (!mapModal) return;
     mapModal.hidden = true;
     document.body.style.overflow = "";
-    if (mapTrigger) mapTrigger.focus();
+    var firstTrigger = mapTriggers[0];
+    if (firstTrigger) firstTrigger.focus();
   }
 
-  if (mapTrigger && mapModal) {
-    mapTrigger.addEventListener("click", openMapModal);
-    mapTrigger.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openMapModal();
-      }
+  if (mapTriggers.length && mapModal) {
+    mapTriggers.forEach(function (mapTrigger) {
+      mapTrigger.addEventListener("click", openMapModal);
+      mapTrigger.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openMapModal();
+        }
+      });
     });
     mapModal.querySelectorAll("[data-map-close]").forEach(function (el) {
       el.addEventListener("click", closeMapModal);
@@ -443,6 +449,59 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && mapModal && !mapModal.hidden) closeMapModal();
     });
+  }
+
+  // Gallery filters and lightbox
+  var gallery = document.querySelector("[data-gallery]");
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = lightbox ? lightbox.querySelector("img") : null;
+  document.querySelectorAll("[data-season-filter]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var season = button.getAttribute("data-season-filter");
+      document.querySelectorAll("[data-season-filter]").forEach(function (other) {
+        other.classList.toggle("is-active", other === button);
+      });
+      if (!gallery) return;
+      gallery.querySelectorAll("[data-season]").forEach(function (item) {
+        var show = season === "all" || item.getAttribute("data-season") === season;
+        item.hidden = !show;
+      });
+    });
+  });
+  if (gallery && lightbox && lightboxImg) {
+    gallery.addEventListener("click", function (event) {
+      var item = event.target.closest(".gallery-item");
+      if (!item) return;
+      var source = item.querySelector("img");
+      if (!source) return;
+      lightboxImg.src = source.src;
+      lightboxImg.alt = source.alt;
+      if (typeof lightbox.showModal === "function") lightbox.showModal();
+    });
+    lightbox.querySelectorAll("[data-lightbox-close]").forEach(function (button) {
+      button.addEventListener("click", function () { lightbox.close(); });
+    });
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) lightbox.close();
+    });
+  }
+
+  var site = window.ETIENNE_SITE || {};
+  var ig = document.querySelector("[data-instagram-link]");
+  if (ig && site.instagramUrl) {
+    ig.href = site.instagramUrl;
+    ig.textContent = "Follow on Instagram";
+  }
+  var videoSlot = document.querySelector("[data-video-slot]");
+  if (videoSlot && site.videoUrl) {
+    var note = videoSlot.querySelector("[data-video-note]");
+    var embed = document.createElement("a");
+    embed.className = "btn btn-light";
+    embed.href = site.videoUrl;
+    embed.target = "_blank";
+    embed.rel = "noopener";
+    embed.textContent = "Play the canyon tour";
+    if (note) note.replaceWith(embed);
   }
 
   // Sticky header shadow
