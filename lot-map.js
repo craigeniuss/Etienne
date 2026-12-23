@@ -90,11 +90,6 @@
       detailEl.querySelector("[data-detail-address]").textContent = fullAddress(lot);
       detailEl.querySelector("[data-detail-acres]").textContent = lot.acres.toFixed(2) + " acres";
       detailEl.querySelector("[data-detail-price]").textContent = formatPrice(lot.price);
-      var tourBtn = detailEl.querySelector("[data-detail-tour]");
-      if (tourBtn) {
-        tourBtn.setAttribute("data-lot-tour", lot.id);
-        tourBtn.setAttribute("data-lot", lot.id);
-      }
     }
 
     if (selectedLotInput) selectedLotInput.value = "Lot " + lot.id + " — " + fullAddress(lot);
@@ -199,8 +194,7 @@
         '<span class="lot-row__meta">' + lot.acres.toFixed(2) + " acres · " + formatPrice(lot.price) + "</span>" +
         '<span class="lot-row__addr">' + lot.address + "</span>" +
         '<span class="lot-row__features">Gated homesite · Custom build</span>' +
-      "</button>" +
-      '<button type="button" class="btn btn-primary btn-sm lot-row__request" data-open-lead data-lot="' + lot.id + '" data-lot-tour="' + lot.id + '" data-intent="Request Details on This Lot">Request Details on This Lot</button>';
+      "</button>";
 
     row.querySelector(".lot-row__select").addEventListener("click", function () {
       setSelected(lot.id, { focusMap: true });

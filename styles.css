@@ -2168,7 +2168,6 @@ a { color: inherit; }
   text-align: left;
   cursor: pointer;
 }
-.lot-row__request { margin-top: 0.55rem; width: 100%; }
 .lot-row__features {
   font-size: 0.75rem;
   color: var(--text-muted);
