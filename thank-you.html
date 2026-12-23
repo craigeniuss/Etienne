@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Request Received | Étienne at Deer Creek Meadows</title>
-  <meta name="description" content="Your request was received. Download the Étienne at Deer Creek Meadows lot map and view the Provo Canyon photo gallery." />
+  <title>Your Lot Packet | Étienne at Deer Creek Meadows</title>
+  <meta name="description" content="Download the Étienne community plat map, current lot pricing sheet, and Provo Canyon custom home building guide." />
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://www.etienneatdeercreekmeadows.com/thank-you.html" />
   <meta name="theme-color" content="#111111" />
@@ -26,24 +26,56 @@
   <main id="main" class="sub-main">
     <div class="container sub-narrow">
       <p class="kicker">Request received</p>
-      <h1>Thank you. Craig has your details.</h1>
-      <p class="lede" id="thanks-copy">A confirmation email is on its way with the lot map and a link to the photo gallery. Most replies go out within one business day.</p>
+      <h1>Thank you — your lot packet is ready.</h1>
+      <p class="lede" id="thanks-copy">Craig has your contact details. Download the materials below while you wait for a personal reply (usually within one business day).</p>
+
+      <section class="thanks-downloads" aria-labelledby="downloads-title">
+        <h2 id="downloads-title">Downloads</h2>
+        <ul class="thanks-download-list">
+          <li>
+            <a id="dl-map" class="btn btn-primary" href="images/plat-map.png" download data-download="plat_map">Community plat map</a>
+          </li>
+          <li>
+            <a id="dl-pricing" class="btn btn-primary" href="downloads/lot-inventory.csv" download data-download="pricing_sheet">Pricing &amp; lot inventory (CSV)</a>
+          </li>
+          <li>
+            <a id="dl-guide" class="btn btn-primary" href="downloads/building-guide-provo-canyon.html" data-download="building_guide">Custom home building guide</a>
+          </li>
+        </ul>
+      </section>
+
       <div class="thanks-actions">
-        <a class="btn btn-primary btn-lg" href="images/plat-map.png" download>Download Lot Map</a>
-        <a class="btn btn-ghost btn-lg" href="index.html#gallery">View Photo Gallery</a>
+        <a class="btn btn-ghost btn-lg" href="index.html#lots">Explore lots on the interactive map</a>
+        <a class="btn btn-ghost btn-lg" href="index.html#gallery">View photo gallery</a>
         <a class="btn btn-ghost btn-lg" href="tel:8018641655">Call 801-864-1655</a>
       </div>
-      <p class="form-disclaimer">If the email is not in your inbox within a few minutes, check spam or call Craig Collette at Equity Real Estate.</p>
+      <p class="form-disclaimer">A confirmation email is on its way with these same links. If you do not see it, check spam or call Craig Collette at Equity Real Estate.</p>
     </div>
   </main>
+  <script src="data/site.js"></script>
   <script>
     (function () {
+      var site = window.ETIENNE_SITE || {};
       var params = new URLSearchParams(location.search);
       var intent = params.get("intent");
       var copy = document.getElementById("thanks-copy");
       if (copy && intent) {
-        copy.textContent = "We received your request: " + intent + ". A confirmation email is on its way with the lot map and a link to the photo gallery.";
+        copy.textContent =
+          "We received your request: " + intent + ". Download your lot packet below. Craig will follow up personally, usually within one business day.";
       }
+      var map = document.getElementById("dl-map");
+      var pricing = document.getElementById("dl-pricing");
+      var guide = document.getElementById("dl-guide");
+      if (map && site.platMapPath) map.setAttribute("href", site.platMapPath);
+      if (pricing && site.pricingSheetPath) pricing.setAttribute("href", site.pricingSheetPath);
+      if (guide && site.buildingGuidePath) guide.setAttribute("href", site.buildingGuidePath);
+
+      document.querySelectorAll("[data-download]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: "packet_download", asset: link.getAttribute("data-download") });
+        });
+      });
     })();
   </script>
 </body>

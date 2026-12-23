@@ -7,10 +7,18 @@
 
   var endpoint =
     "https://formsubmit.co/ajax/" + (site.email || "thecolletteteam@gmail.com");
+  function thankYouUrl(intent) {
+    var base = site.thankYouPath || "thank-you.html";
+    try {
+      return new URL(base + "?intent=" + encodeURIComponent(intent || "inquiry"), window.location.href).href;
+    } catch (e) {
+      return base + "?intent=" + encodeURIComponent(intent || "inquiry");
+    }
+  }
+
   var autoresponse =
     "Thank you for your interest in Étienne at Deer Creek Meadows in Provo Canyon.\n\n" +
-    "Lot map: " + (site.siteUrl || "") + "/" + (site.platMapPath || "images/plat-map.png") + "\n" +
-    "Photo gallery: " + (site.siteUrl || "") + "/" + (site.galleryHash || "#gallery") + "\n\n" +
+    "Your lot packet (map, pricing, and building guide): " + thankYouUrl("email") + "\n\n" +
     "Craig Collette at Equity Real Estate will follow up shortly. Call or text " +
     (site.phoneDisplay || "801-864-1655") + ".";
 
@@ -111,16 +119,14 @@
   }
 
   function goThankYou(intent) {
-    var url = "thank-you.html?intent=" + encodeURIComponent(intent || "inquiry");
-    window.location.href = url;
+    window.location.href = thankYouUrl(intent || "inquiry");
   }
 
   function fallbackPost(payload) {
     var form = document.createElement("form");
     form.method = "POST";
     form.action = "https://formsubmit.co/" + (site.email || "thecolletteteam@gmail.com");
-    var next = location.origin + "/thank-you.html?intent=" + encodeURIComponent(payload.intent || "inquiry");
-    payload._next = next;
+    payload._next = thankYouUrl(payload.intent || "inquiry");
     Object.keys(payload).forEach(function (key) {
       var input = document.createElement("input");
       input.type = "hidden";

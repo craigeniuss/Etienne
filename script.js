@@ -293,10 +293,13 @@
           return res.json();
         })
         .then(function () {
-          showSuccess(firstName, phone, email, date, time, agent, interests);
-          tourForm.reset();
-          if (dateInput) dateInput.min = new Date().toISOString().split("T")[0];
-          setStep(1);
+          var intent = "Schedule a Private Site Tour";
+          var thankBase = "thank-you.html?intent=" + encodeURIComponent(intent);
+          try {
+            window.location.href = new URL(thankBase, window.location.href).href;
+          } catch (err) {
+            window.location.href = thankBase;
+          }
         })
         .catch(function () {
           if (formError) {

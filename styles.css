@@ -2252,6 +2252,33 @@ a { color: inherit; }
   font-weight: 500;
   color: var(--forest);
 }
+.thanks-downloads {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.thanks-downloads h2 {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--forest);
+}
+.thanks-download-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.thanks-download-list .btn {
+  width: 100%;
+  text-align: center;
+  justify-content: center;
+}
 .thanks-actions {
   display: flex;
   flex-wrap: wrap;

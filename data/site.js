@@ -14,9 +14,12 @@ window.ETIENNE_SITE = {
   engineer: "Berg Engineering",
   siteUrl: "https://www.etienneatdeercreekmeadows.com",
   platMapPath: "images/plat-map.png",
+  pricingSheetPath: "downloads/lot-inventory.csv",
+  buildingGuidePath: "downloads/building-guide-provo-canyon.html",
+  thankYouPath: "thank-you.html",
   galleryHash: "#gallery",
   ga4Id: "",
   metaPixelId: "",
-  instagramUrl: "",
+  instagramUrl: "https://www.instagram.com/etienneutah/",
   videoUrl: ""
 };
