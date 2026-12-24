@@ -1,0 +1,14 @@
+{
+  "name": "etienne-deer-creek-meadows",
+  "private": true,
+  "description": "Étienne at Deer Creek Meadows marketing site",
+  "scripts": {
+    "build:analytics": "esbuild scripts/vercel-analytics-entry.mjs --bundle --minify --format=iife --outfile=js/vercel-analytics.js"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.6.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

@@ -82,7 +82,7 @@ img {
   padding: 0.75rem;
 }
 .media-frame--map {
-  background: var(--white);
+  background: #ffffff;
   padding: 1.25rem;
   border-color: rgba(0, 0, 0, 0.08);
 }
@@ -91,6 +91,9 @@ img {
 .media-frame--map:hover img {
   filter: none;
   border-radius: var(--radius);
+  background: #ffffff;
+  object-fit: contain;
+  object-position: center;
 }
 .media-frame--portrait {
   padding: 0.35rem;
@@ -777,12 +780,19 @@ a { color: inherit; }
 
 /* Interactive subdivision map */
 .interactive-map {
-  background: var(--white);
+  background: #ffffff;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: clamp(1.5rem, 3vw, 2.5rem);
   box-shadow: var(--shadow);
   margin-top: 2rem;
+}
+.interactive-map .map-showcase-head,
+.interactive-map .map-showcase-foot,
+.interactive-map__layout,
+.interactive-map__list-wrap,
+.interactive-map__stage {
+  background: #ffffff;
 }
 .interactive-map__toolbar {
   display: flex;
@@ -945,14 +955,25 @@ a { color: inherit; }
   margin: 0;
   cursor: default;
   overflow: hidden;
-  background: #fff;
+  background: #ffffff;
+  box-shadow: none;
+}
+.interactive-map__canvas.media-frame {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+.interactive-map__canvas.media-frame::after {
+  display: none;
 }
 .interactive-map__canvas img {
   display: block;
   width: 100%;
   height: auto;
   vertical-align: top;
-  background: #fff;
+  object-fit: contain;
+  object-position: center;
+  background: #ffffff;
 }
 .interactive-map__svg {
   position: absolute;
@@ -1090,6 +1111,9 @@ a { color: inherit; }
   width: 100%;
   height: auto;
   display: block;
+  background: #ffffff;
+  object-fit: contain;
+  object-position: center;
 }
 .map-modal-close {
   position: absolute;
