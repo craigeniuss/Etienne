@@ -15,10 +15,23 @@
   var countEl = root.querySelector("[data-lot-count]");
   var detailEl = root.querySelector("[data-lot-detail]");
   var selectedLotInput = document.getElementById("selectedLot");
+  var canvasEl = root.querySelector(".interactive-map__canvas");
+  var platImg = canvasEl ? canvasEl.querySelector("[data-plat-image]") : null;
 
   var usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   var selectedId = null;
   var filtered = lots.slice();
+  var svgEl = null;
+  var shapeById = {};
+
+  function isSold(lot) {
+    var status = lot.status || "available";
+    return status === "sold";
+  }
+
+  function isInteractive(lot) {
+    return !isSold(lot) && lot.mapPolygon;
+  }
 
   function fullAddress(lot) {
     return lot.address + ", " + lot.city + ", " + lot.state + " " + lot.zip;
@@ -28,13 +41,18 @@
     return usd.format(n);
   }
 
-  function setSelected(id) {
+  function setSelected(id, fromMap) {
     selectedId = id;
 
     root.querySelectorAll(".lot-row").forEach(function (el) {
       var isSel = el.getAttribute("data-lot-id") === selectedId;
       el.classList.toggle("is-selected", isSel);
       el.setAttribute("aria-current", isSel ? "true" : "false");
+    });
+
+    Object.keys(shapeById).forEach(function (lid) {
+      var shape = shapeById[lid];
+      if (shape) shape.classList.toggle("is-selected", lid === selectedId);
     });
 
     var lot = lots.find(function (l) { return l.id === id; });
@@ -52,6 +70,71 @@
     }
 
     if (selectedLotInput) selectedLotInput.value = "Lot " + lot.id + " — " + fullAddress(lot);
+
+    if (fromMap) {
+      var row = document.getElementById("map-lot-" + id);
+      if (row && typeof row.scrollIntoView === "function") {
+        row.scrollIntoView({ block: "nearest" });
+      }
+    }
+  }
+
+  function setHover(id, on) {
+    if (!svgEl) return;
+    svgEl.classList.toggle("is-map-hovering", on);
+    Object.keys(shapeById).forEach(function (lid) {
+      var shape = shapeById[lid];
+      if (!shape) return;
+      shape.classList.toggle("is-hovered", on && lid === id);
+      shape.classList.toggle("is-dimmed", on && id && lid !== id);
+    });
+    if (on && id) {
+      var row = document.getElementById("map-lot-" + id);
+      if (row) row.classList.add("is-hovered");
+    } else {
+      root.querySelectorAll(".lot-row.is-hovered").forEach(function (r) { r.classList.remove("is-hovered"); });
+    }
+  }
+
+  function buildSvg() {
+    if (!canvasEl || svgEl) return;
+
+    svgEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svgEl.setAttribute("class", "interactive-map__svg");
+    svgEl.setAttribute("viewBox", "0 0 100 100");
+    svgEl.setAttribute("preserveAspectRatio", "none");
+    svgEl.setAttribute("aria-hidden", "true");
+
+    lots.forEach(function (lot) {
+      if (!isInteractive(lot)) return;
+
+      var group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      group.setAttribute("class", "lot-shape-group");
+      group.setAttribute("data-lot-id", lot.id);
+
+      var poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+      poly.setAttribute("class", "lot-shape");
+      poly.setAttribute("points", lot.mapPolygon);
+      poly.setAttribute("tabindex", "0");
+      poly.setAttribute("role", "button");
+      poly.setAttribute("aria-label", "Lot " + lot.id);
+
+      poly.addEventListener("mouseenter", function () { setHover(lot.id, true); });
+      poly.addEventListener("mouseleave", function () { setHover(null, false); });
+      poly.addEventListener("click", function () { setSelected(lot.id, false); });
+      poly.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setSelected(lot.id, false);
+        }
+      });
+
+      group.appendChild(poly);
+      shapeById[lot.id] = poly;
+      svgEl.appendChild(group);
+    });
+
+    canvasEl.appendChild(svgEl);
   }
 
   function statusLabel(lot) {
@@ -76,8 +159,10 @@
       "</button>";
 
     row.querySelector(".lot-row__select").addEventListener("click", function () {
-      setSelected(lot.id);
+      setSelected(lot.id, false);
     });
+    row.addEventListener("mouseenter", function () { if (shapeById[lot.id]) setHover(lot.id, true); });
+    row.addEventListener("mouseleave", function () { setHover(null, false); });
 
     return row;
   }
@@ -104,9 +189,9 @@
     });
 
     if (selectedId && filtered.some(function (l) { return l.id === selectedId; })) {
-      setSelected(selectedId);
+      setSelected(selectedId, false);
     } else if (filtered.length) {
-      setSelected(filtered[0].id);
+      setSelected(filtered[0].id, false);
     }
   }
 
@@ -132,6 +217,18 @@
     });
 
     render();
+  }
+
+  function initMapGraphics() {
+    buildSvg();
+  }
+
+  if (platImg && platImg.complete) {
+    initMapGraphics();
+  } else if (platImg) {
+    platImg.addEventListener("load", initMapGraphics);
+  } else {
+    initMapGraphics();
   }
 
   if (searchEl) searchEl.addEventListener("input", applyFilters);
