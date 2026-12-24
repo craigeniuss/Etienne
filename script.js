@@ -423,6 +423,10 @@
 
   function openMapModal() {
     if (!mapModal) return;
+    var modalImg = mapModal.querySelector("img[data-map-modal-src]");
+    if (modalImg && !modalImg.getAttribute("src")) {
+      modalImg.setAttribute("src", modalImg.getAttribute("data-map-modal-src"));
+    }
     mapModal.hidden = false;
     document.body.style.overflow = "hidden";
     mapModal.querySelector(".map-modal-close").focus();
@@ -517,5 +521,32 @@
       },
       { passive: true }
     );
+  }
+
+  // Load interactive lot map only when the map section is near the viewport
+  function loadLotMapScript() {
+    if (window.__etienneLotMapRequested) return;
+    window.__etienneLotMapRequested = true;
+    var script = document.createElement("script");
+    script.src = "lot-map.js?v=plat";
+    script.defer = true;
+    document.body.appendChild(script);
+  }
+
+  var interactiveMap = document.querySelector("[data-interactive-map]");
+  if (interactiveMap && "IntersectionObserver" in window) {
+    var mapLoader = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          loadLotMapScript();
+          mapLoader.disconnect();
+        });
+      },
+      { rootMargin: "280px 0px 280px 0px", threshold: 0.01 }
+    );
+    mapLoader.observe(interactiveMap);
+  } else if (interactiveMap) {
+    loadLotMapScript();
   }
 })();

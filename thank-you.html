@@ -10,7 +10,8 @@
   <meta name="theme-color" content="#111111" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;600;700&display=swap" /></noscript>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="page-sub">
@@ -52,9 +53,9 @@
       <p class="form-disclaimer">A confirmation email is on its way with these same links. If you do not see it, check spam or call Craig Collette at Equity Real Estate.</p>
     </div>
   </main>
-  <script src="data/site.js"></script>
+  <script defer src="data/site.js"></script>
   <script>
-    (function () {
+    document.addEventListener("DOMContentLoaded", function () {
       var site = window.ETIENNE_SITE || {};
       var params = new URLSearchParams(location.search);
       var intent = params.get("intent");
@@ -76,7 +77,7 @@
           window.dataLayer.push({ event: "packet_download", asset: link.getAttribute("data-download") });
         });
       });
-    })();
+    });
   </script>
 </body>
 </html>
